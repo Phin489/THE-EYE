@@ -1,0 +1,78 @@
+# THE EYE - Installation Commands
+# Run these commands on a new machine to set up the system
+
+# ============================================================================
+# Step 1: Navigate to the project directory
+# ============================================================================
+cd "THE EYE"
+
+# ============================================================================
+# Step 2: Create virtual environment (recommended)
+# ============================================================================
+python -m venv venv
+
+# ============================================================================
+# Step 3: Activate virtual environment
+# ============================================================================
+# On Windows:
+venv\Scripts\activate
+# On Linux/Mac:
+# source venv/bin/activate
+
+# ============================================================================
+# Step 4: Install Python dependencies
+# ============================================================================
+pip install -r requirements.txt
+
+# ============================================================================
+# Step 5: Initialize the database (creates all required tables)
+# ============================================================================
+python init_database.py
+
+# ============================================================================
+# Step 6: Verify database tables were created
+# ============================================================================
+python -c "import sqlite3; conn = sqlite3.connect('eye.db'); cursor = conn.cursor(); cursor.execute(\"SELECT name FROM sqlite_master WHERE type='table'\"); print('Tables:', [t[0] for t in cursor.fetchall()]); conn.close()"
+
+# ============================================================================
+# Step 7: Verify the database utilities work
+# ============================================================================
+python db_utils.py
+
+# ============================================================================
+# Step 8: Verify Home.py syntax is correct
+# ============================================================================
+python -m py_compile Home.py && echo "Home.py syntax OK"
+
+# ============================================================================
+# Step 9: Launch the Streamlit dashboard
+# ============================================================================
+streamlit run Home.py
+
+# ============================================================================
+# Optional: Run in background (Windows)
+# ============================================================================
+start /b streamlit run Home.py
+
+# ============================================================================
+# Usage Notes:
+# ============================================================================
+# 1. The database (eye.db) will store:
+#    - Cameras: All camera configurations
+#    - Detections: All detection events with timestamps
+#    - Alerts: Alert history
+#    - Managers: Manager contacts for WhatsApp alerts
+#    - Products: Product database (for future use)
+#    - Admin Users: Admin login credentials
+#
+# 2. To view database contents:
+#    python view_database.py
+#
+# 3. To reset database (creates fresh tables):
+#    del eye.db
+#    python init_database.py
+#
+# 4. Camera Management:
+#    - Add cameras via the sidebar in the Streamlit app
+#    - Use "Database Camera Management" section to manage cameras in database
+#    - Detection counts are automatically saved to the database

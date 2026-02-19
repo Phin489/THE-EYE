@@ -1,0 +1,28 @@
+# The Eye - Standalone Desktop Application Requirements
+# Real-Time Theft Detection System with YOLOv11 and Native Tkinter GUI
+# No Streamlit, No PyQt6 - Tkinter is built-in to Python!
+# Minimal dependencies - Faster installation and lower resource usage
+
+# Core ML Framework
+ultralytics>=8.3.0  # YOLOv11 for object detection
+torch>=2.0.0
+torchvision>=0.15.0
+
+# Computer Vision
+opencv-python>=4.8.0  # Full OpenCV with GUI support
+pillow>=10.0.0        # PIL for image display in Tkinter
+numpy>=1.24.0
+
+# Note: Tkinter is built-in to Python, no need to install!
+# GUI Framework: tkinter (included with Python)
+
+# WhatsApp Integration (optional)
+twilio>=8.10.0
+
+# Utilities
+python-dotenv>=1.0.0
+pydantic>=2.0.0
+
+# Optional but recommended
+matplotlib>=3.7.0
+pandas>=2.0.0

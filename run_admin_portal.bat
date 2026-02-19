@@ -1,0 +1,6 @@
+@echo off
+echo Starting THE EYE Admin Portal...
+echo.
+echo Opening http://localhost:5000 in your browser...
+py -3.13 admin_portal.py
+pause
